@@ -3,7 +3,7 @@
  * Unified Digital Menu Data
  *
  * Categories preserve the exact top-level navigation order:
- *   1. Food       (18 sections, 115 items — sourced from D:\newmenu)
+ *   1. Food       (18 sections, 123 items — sourced from D:\newmenu + additions)
  *   2. Beverages  (5 sections, 53 items — sourced from sample menu)
  *   3. Bar        (10 sections, 72 items — sourced from sample menu)
  *   4. Cocktail   (6 sections, 42 items — sourced from sample menu)
@@ -157,6 +157,12 @@ export const MENU_DATA = {
           price: 439,
           tags: [],
         },
+        {
+          id: 'food-pas-7',
+          name: 'Spring Roll',
+          price: 389,
+          tags: [],
+        },
       ],
     },
     {
@@ -239,13 +245,13 @@ export const MENU_DATA = {
         {
           id: 'food-mb-2',
           name: 'Peanut Masala',
-          price: 399,
+          price: 299,
           tags: [],
         },
         {
           id: 'food-mb-3',
           name: 'Chakna Platter',
-          price: 489,
+          price: 399,
           tags: [],
         },
         {
@@ -264,7 +270,7 @@ export const MENU_DATA = {
         {
           id: 'food-mb-6',
           name: 'Cheese Masala Khichiya',
-          price: 250,
+          price: 230,
           tags: [],
         },
         {
@@ -282,7 +288,7 @@ export const MENU_DATA = {
         {
           id: 'food-mb-9',
           name: 'French Fries',
-          price: 299,
+          price: 249,
           tags: [],
         },
         {
@@ -642,14 +648,14 @@ export const MENU_DATA = {
           id: 'food-tp-1',
           name: 'Saanj Bagh Special Tandoori Platter',
           description: 'A selection of tandoori paneer, soya chaap, mushroom and seekh kebab.',
-          price: 1199,
+          price: 999,
           tags: ["Chef's Special"],
         },
         {
           id: 'food-tp-2',
           name: 'Classic Tandoori Platter',
           description: 'A classic assortment of paneer tikka, Chhupa Rustam and seekh kebab.',
-          price: 1199,
+          price: 999,
           tags: [],
         },
       ],
@@ -728,6 +734,36 @@ export const MENU_DATA = {
           price: 439,
           tags: [],
         },
+        {
+          id: 'food-ic-12',
+          name: 'Veg Diwani Handi',
+          price: 430,
+          tags: [],
+        },
+        {
+          id: 'food-ic-13',
+          name: 'Lasooni Palak',
+          price: 400,
+          tags: [],
+        },
+        {
+          id: 'food-ic-14',
+          name: 'Palak Paneer',
+          price: 460,
+          tags: [],
+        },
+        {
+          id: 'food-ic-15',
+          name: 'Rogan Josh Jackfruit',
+          price: null,
+          tags: [],
+        },
+        {
+          id: 'food-ic-16',
+          name: 'Capsi Paneer',
+          price: 460,
+          tags: [],
+        },
       ],
     },
     {
@@ -760,6 +796,12 @@ export const MENU_DATA = {
           price: 379,
           tags: [],
         },
+        {
+          id: 'food-dal-5',
+          name: 'Dal Maharani',
+          price: 400,
+          tags: [],
+        },
       ],
     },
     {
@@ -778,21 +820,21 @@ export const MENU_DATA = {
           id: 'food-ib-2',
           name: 'Tandoori Roti',
           variant: 'Butter',
-          price: 65,
+          price: 60,
           tags: [],
         },
         {
           id: 'food-ib-3',
           name: 'Naan',
           variant: 'Plain',
-          price: 80,
+          price: 70,
           tags: [],
         },
         {
           id: 'food-ib-4',
           name: 'Naan',
           variant: 'Butter',
-          price: 90,
+          price: 80,
           tags: [],
         },
         {
@@ -810,13 +852,13 @@ export const MENU_DATA = {
         {
           id: 'food-ib-7',
           name: 'Cheese Garlic Naan',
-          price: 160,
+          price: 139,
           tags: [],
         },
         {
           id: 'food-ib-8',
           name: 'Cheese Naan',
-          price: 160,
+          price: 129,
           tags: [],
         },
       ],
@@ -850,6 +892,12 @@ export const MENU_DATA = {
           name: 'Lucknowi Biryani',
           description: 'Delicately spiced Awadhi-style biryani with fragrant basmati rice.',
           price: 399,
+          tags: [],
+        },
+        {
+          id: 'food-irb-5',
+          name: 'Kashmiri Pulao',
+          price: 390,
           tags: [],
         },
       ],
@@ -893,13 +941,13 @@ export const MENU_DATA = {
         {
           id: 'food-ss-1',
           name: 'Onion Salad',
-          price: 129,
+          price: 100,
           tags: [],
         },
         {
           id: 'food-ss-2',
           name: 'Green Salad',
-          price: 189,
+          price: 160,
           tags: [],
         },
         {
@@ -926,21 +974,21 @@ export const MENU_DATA = {
           id: 'food-des-1',
           name: 'Sizzling Brownie with Cream',
           description: 'Warm chocolate brownie served sizzling with cream.',
-          price: 489,
+          price: 420,
           tags: [],
         },
         {
           id: 'food-des-2',
           name: 'Tiramisu',
           description: 'A classic Italian dessert layered with coffee flavour and creamy mascarpone-style filling.',
-          price: 499,
+          price: 430,
           tags: [],
         },
         {
           id: 'food-des-3',
           name: 'Pear à la Saanj',
           description: 'A signature pear dessert created for Saanj Bagh.',
-          price: 499,
+          price: 450,
           tags: ["Chef's Special"],
         },
       ],
@@ -1583,7 +1631,25 @@ export const MENU_DATA = {
   ],
 };
 
+/**
+ * Return the item count for a category (case-insensitive key lookup).
+ */
 export function getCategoryItemCount(categoryId) {
-  const sections = MENU_DATA[categoryId] || [];
+  if (!categoryId) return 0;
+  const key =
+    Object.keys(MENU_DATA).find(
+      (k) => k.toLowerCase() === String(categoryId).toLowerCase()
+    ) || categoryId;
+  const sections = MENU_DATA[key] || [];
   return sections.reduce((sum, sec) => sum + sec.items.length, 0);
+}
+
+/**
+ * Return the total item count across all categories in MENU_DATA.
+ */
+export function getTotalItemCount() {
+  return Object.keys(MENU_DATA).reduce(
+    (sum, categoryId) => sum + getCategoryItemCount(categoryId),
+    0
+  );
 }
