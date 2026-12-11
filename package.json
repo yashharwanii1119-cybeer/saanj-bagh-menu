@@ -1,17 +1,19 @@
 {
-  "name": "saanj-bagh-menu-sample",
+  "name": "the-saanj-bagh-menu",
   "version": "1.0.0",
   "private": true,
-  "description": "Saanj Bagh — Botanical Bar & Kitchen, Jodhpur. Ultra-luxury botanical soup menu client presentation and A4 print proof.",
+  "type": "module",
+  "description": "The Saanj Bagh — Botanical Bar & Kitchen Digital Menu",
   "scripts": {
-    "start": "npx serve -l 3000 .",
-    "dev": "npx serve -l 3000 ."
+    "dev": "node dev-server.mjs",
+    "preview": "node dev-server.mjs",
+    "start": "node dev-server.mjs",
+    "build": "node -c app.js && node -c menuData.js && node -c dev-server.mjs"
   },
   "keywords": [
     "saanj-bagh",
     "jodhpur",
-    "luxury-menu",
-    "botanical-atelier",
+    "botanical-bar-kitchen",
     "restaurant-menu"
   ],
   "author": "Saanj Bagh Design Atelier",

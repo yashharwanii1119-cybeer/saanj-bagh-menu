@@ -1,798 +1,220 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Saanj Bagh — Botanical Bar & Kitchen | Luxury Menu</title>
-  
-  <!-- Modern Typography for Accessibility & Print -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <link rel="canonical" href="https://menu.saanjbagh.in/">
-  <script>
-    // Critical Acceptance Guarantee: Ensure address bar always displays https://menu.saanjbagh.in
-    if (window.location.hostname === 'yashharwanii1119-cybeer.github.io') {
-      window.location.replace('https://menu.saanjbagh.in' + window.location.pathname.replace(/^\/saanj-bagh-menu\/?/, '/') + window.location.search + window.location.hash);
-    } else if (window.location.hostname === 'menu.saanjbagh.in' && window.location.protocol === 'http:') {
-      window.location.replace('https://menu.saanjbagh.in' + window.location.pathname + window.location.search + window.location.hash);
-    }
-  </script>
-  <link rel="icon" type="image/jpeg" href="assets/images/saanj-bagh-logo.jpg">
-  <link rel="stylesheet" href="styles.css?v=20261102a">
-  <script>
-    // Early Synchronous View Routing Detector (prevents visual flashing)
-    (function() {
-      const p = new URLSearchParams(window.location.search);
-      const v = (p.get('view') || (window.location.hash ? window.location.hash.replace(/^#/, '') : '')).toLowerCase();
-      if (v) {
-        document.documentElement.dataset.initialView = v;
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0F291E" />
+    <title>The Saanj Bagh — Botanical Bar &amp; Kitchen | Digital Menu</title>
+    <meta
+      name="description"
+      content="Explore the digital menu for The Saanj Bagh — Botanical Bar &amp; Kitchen. Strictly vegetarian culinary artistry, botanical beverages, reserve bar pours, and signature cocktails."
+    />
+    <link rel="canonical" href="https://menu.saanjbagh.in/" />
+    <script>
+      // Ensure custom domain canonical URL in production
+      if (window.location.hostname === 'yashharwanii1119-cybeer.github.io') {
+        window.location.replace(
+          'https://menu.saanjbagh.in' +
+            window.location.pathname.replace(/^\/saanj-bagh-menu\/?/, '/') +
+            window.location.search +
+            window.location.hash
+        );
+      } else if (
+        window.location.hostname === 'menu.saanjbagh.in' &&
+        window.location.protocol === 'http:'
+      ) {
+        window.location.replace(
+          'https://menu.saanjbagh.in' +
+            window.location.pathname +
+            window.location.search +
+            window.location.hash
+        );
       }
-    })();
-  </script>
-</head>
-<body>
+    </script>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F291E'/%3E%3Cpath d='M16 24C16 17 11 12 6 10c2 6 5 10 10 14zm0 0c0-7 5-12 10-14-2 6-5 10-10 14zm0 0V7' stroke='%23C59B47' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=20261211a" />
+  </head>
+  <body>
+    <div id="app" class="app-shell" data-view="landing">
+      <!-- ==================== MAIN BOTANICAL MENU WORKSPACE ==================== -->
+      <main class="main-canvas">
+        <!-- 1. LANDING / MENU HUB VIEW -->
+        <section
+          id="landing-view"
+          class="landing-view"
+          aria-label="The Saanj Bagh Menu Hub"
+        >
+          <div class="container">
+            <header class="hub-hero">
+              <p class="hub-eyebrow">THE SAANJ BAGH &bull; BOTANICAL BAR &amp; KITCHEN</p>
+              <h1 class="hub-title">Curated Dining &amp; Botanical Libations</h1>
+              <p class="hub-subtitle">
+                A strictly vegetarian culinary sanctuary pairing Pan-Asian plates, wood-fired
+                classics, and slow-roasted tandoor specialties with botanical pours.
+              </p>
+            </header>
 
-  <!-- ============================================================
-       CENTRAL PRESENTATION CANVAS (Single Portrait Menu Book)
-       Strictly centered: Front cover when closed, interior pages when open.
-       Page sequence: Cover (0) → 01·Soup (1) → 02·Garde Manger (2) → 03·Around the World (3) → 04·Pasta & Pizza (4) → 05·Tandoor: Kebabs & Rice/Biryani (5) → 06·Tandoor: Breads & Accompaniments (6) → 07·Indian, Dal & Sizzler (7)
-       Zero blank left pages. Zero filler spreads.
-       ============================================================ -->
-  <main class="menu-viewport" id="menuViewport">
-    
-    <!-- Luxury Saanj Bagh 4-Way Menu Switcher: FOOD MENU | BEVERAGES | BAR MENU | COCKTAIL MENU -->
-    <nav class="menu-switcher-nav" aria-label="Menu experience selector">
-      <div class="menu-switcher-pill" role="tablist">
-        <button class="menu-switch-btn active" id="btnFoodMenu" role="tab" aria-selected="true" type="button">
-          <span class="switch-bullet" aria-hidden="true">✦</span>
-          <span class="switch-label">FOOD MENU</span>
-        </button>
-        <div class="switch-divider switch-divider-food" aria-hidden="true"></div>
-        <button class="menu-switch-btn" id="btnBeveragesMenu" role="tab" aria-selected="false" type="button">
-          <span class="switch-bullet" aria-hidden="true">✦</span>
-          <span class="switch-label">BEVERAGES</span>
-        </button>
-        <div class="switch-divider switch-divider-beverages" aria-hidden="true"></div>
-        <button class="menu-switch-btn" id="btnBarMenu" role="tab" aria-selected="false" type="button">
-          <span class="switch-bullet" aria-hidden="true">✦</span>
-          <span class="switch-label">BAR MENU</span>
-        </button>
-        <div class="switch-divider switch-divider-bar" aria-hidden="true"></div>
-        <button class="menu-switch-btn" id="btnCocktailMenu" role="tab" aria-selected="false" type="button">
-          <span class="switch-bullet" aria-hidden="true">✦</span>
-          <span class="switch-label">COCKTAIL MENU</span>
-        </button>
-      </div>
-    </nav>
+            <section id="category-hub" class="hub-section" aria-label="Primary Menu Categories">
+              <div id="landing-category-grid" class="category-grid">
+                <!-- Populated by app.js in exact order: Food, Beverages, Bar, Cocktail -->
+              </div>
+            </section>
+          </div>
+        </section>
 
-    <!-- Floating Luxury Menu Quick-Jump Button (Food Book) -->
-    <button class="floating-menu-btn" id="btnJumpMenu" aria-label="Jump to main menu" type="button">
-      <svg class="menu-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-      </svg>
-      <span class="menu-btn-label">MENU</span>
-    </button>
+        <!-- 2. INTERACTIVE MENU VIEW -->
+        <section
+          id="menu-view"
+          class="menu-view"
+          aria-label="Interactive Digital Menu"
+          hidden
+        >
+          <div class="menu-toolbar-wrap">
+            <div class="container menu-toolbar">
+              <div class="toolbar-top-row">
+                <button
+                  type="button"
+                  id="back-overview-btn"
+                  class="overview-btn"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M15 18l-6-6 6-6" />
+                  </svg>
+                  <span>All Menus</span>
+                </button>
 
-    <div class="menu-stage-wrapper">
-      
-      <!-- The Single Portrait Book Container -->
-      <div class="menu-book-container" id="menuBook" data-menu="food" data-state="cover">
-        
-        <!-- ======================================================
-             FOOD MENU LAYERS (7 Pages total: 0 to 6)
-             Stacked from back (Page 6) to front (Page 0 Cover)
-             ====================================================== -->
-        <!-- Food Page 6: Dal Prepration & Desert -->
-        <div class="book-layer food-layer food-6-layer" id="food6Layer" aria-label="Food Menu — Dal Prepration &amp; Desert">
-          <img 
-            src="assets/images/food-7-dal-dessert.jpg?v=20261102a" 
-            alt="Saanj Bagh — Dal Prepration &amp; Desert (Page 6)" 
-            class="menu-artwork-img"
-            id="food6Artwork"
-            draggable="false"
-          />
+                <div class="active-cat-heading">
+                  <span class="active-cat-eyebrow">Digital Menu</span>
+                  <h2 id="active-category-title" class="active-cat-title">Food</h2>
+                </div>
+
+                <span id="visible-count-pill" class="count-pill" aria-live="polite">
+                  0 items
+                </span>
+              </div>
+
+              <div class="toolbar-controls-row">
+                <div
+                  id="category-tabs"
+                  class="category-tabs"
+                  role="tablist"
+                  aria-label="Switch Menu Category"
+                >
+                  <!-- Populated by app.js: Food, Beverages, Bar, Cocktail -->
+                </div>
+
+                <div class="search-field">
+                  <svg
+                    class="search-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                  <input
+                    type="search"
+                    id="search-input"
+                    class="search-input"
+                    placeholder="Search dishes, paneer, pasta..."
+                    autocomplete="off"
+                    aria-label="Search menu items by name or description"
+                  />
+                  <button
+                    type="button"
+                    id="clear-search-btn"
+                    class="clear-search-btn"
+                    aria-label="Clear search"
+                    hidden
+                  >
+                    &times;
+                  </button>
+                </div>
+              </div>
+
+              <div id="subcategory-bar" class="subcategory-bar">
+                <div
+                  id="subcategory-chips"
+                  class="subcategory-chips"
+                  role="navigation"
+                  aria-label="Subcategory Filter Chips"
+                >
+                  <!-- Populated dynamically for active category -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="container menu-sections-wrap">
+            <div id="menu-content" class="menu-content" tabindex="-1">
+              <!-- Subcategory sections and responsive card grid injected here -->
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <p class="footer-brand">THE SAANJ BAGH &bull; BOTANICAL BAR &amp; KITCHEN</p>
+          <p class="footer-note">
+            Pure Vegetarian Kitchen &bull; All prices in INR (&#8377;) &bull; Taxes as applicable
+          </p>
         </div>
-
-        <!-- Food Page 5: Rice Prepration, Breads & Curd -->
-        <div class="book-layer food-layer food-5-layer" id="food5Layer" aria-label="Food Menu — Rice Prepration, Breads &amp; Curd">
-          <img 
-            src="assets/images/food-6-rice-breads.jpg?v=20261102a" 
-            alt="Saanj Bagh — Rice Prepration, Breads &amp; Curd (Page 5)" 
-            class="menu-artwork-img"
-            id="food5Artwork"
-            draggable="false"
-          />
-        </div>
-
-        <!-- Food Page 4: Indian Specialities -->
-        <div class="book-layer food-layer food-4-layer" id="food4Layer" aria-label="Food Menu — Indian Specialities">
-          <img 
-            src="assets/images/food-5-indian.jpg?v=20261102a" 
-            alt="Saanj Bagh — Indian Specialities (Page 4)" 
-            class="menu-artwork-img"
-            id="food4Artwork"
-            draggable="false"
-          />
-        </div>
-
-        <!-- Food Page 3: Pizza & Tandoor -->
-        <div class="book-layer food-layer food-3-layer" id="food3Layer" aria-label="Food Menu — Pizza &amp; Tandoor">
-          <img 
-            src="assets/images/food-4-pizza-tandoor.jpg?v=20261102a" 
-            alt="Saanj Bagh — Pizza &amp; Tandoor (Page 3)" 
-            class="menu-artwork-img"
-            id="food3Artwork"
-            draggable="false"
-          />
-        </div>
-
-        <!-- Food Page 2: Contie Chinese & Pasta -->
-        <div class="book-layer food-layer food-2-layer" id="food2Layer" aria-label="Food Menu — Contie Chinese &amp; Pasta">
-          <img 
-            src="assets/images/food-3-contie-pasta.jpg?v=20261102a" 
-            alt="Saanj Bagh — Contie Chinese &amp; Pasta (Page 2)" 
-            class="menu-artwork-img"
-            id="food2Artwork"
-            draggable="false"
-          />
-        </div>
-
-        <!-- Food Page 1: Soup & Garde Manger -->
-        <div class="book-layer food-layer food-1-layer" id="food1Layer" aria-label="Food Menu — Soup &amp; Garde Manger">
-          <img 
-            src="assets/images/food-2-soup-garde.jpg?v=20261102a" 
-            alt="Saanj Bagh — Soup &amp; Garde Manger (Page 1)" 
-            class="menu-artwork-img"
-            id="food1Artwork"
-            draggable="false"
-          />
-        </div>
-
-        <!-- Food Page 0: Cover (Top layer) -->
-        <div class="book-layer food-layer cover-layer food-cover-layer" id="foodCoverLayer" aria-label="Food Menu Cover">
-          <img 
-            src="assets/images/food-1-cover.jpg?v=20261102a" 
-            alt="Saanj Bagh — Botanical Bar &amp; Kitchen Food Menu Cover" 
-            class="menu-artwork-img"
-            id="foodCoverArtwork"
-            draggable="false"
-          />
-          <div class="paper-edge-highlight" aria-hidden="true"></div>
-        </div>
-
-        <!-- ======================================================
-             BAR MENU LAYERS (5 Pages total: 0 to 4)
-             Stacked from back (Page 4) to front (Page 0 Cover)
-             ====================================================== -->
-        <!-- Bar Page 4: Wine, Beer & Breezer -->
-        <div class="book-layer bar-layer bar-4-layer" id="bar4Layer" aria-label="Bar Menu — Wine, Beer &amp; Breezer">
-          <img 
-            src="assets/images/bar-5-wine-beer.jpg?v=20261102a" 
-            alt="Saanj Bagh — Wine, Beer &amp; Breezer Menu (Page 4)" 
-            class="menu-artwork-img bar-parchment-img"
-            id="bar4Artwork"
-            draggable="false"
-          />
-        </div>
-
-        <!-- Bar Page 3: Vodka, Tequila, Liqueur & Rum -->
-        <div class="book-layer bar-layer bar-3-layer" id="bar3Layer" aria-label="Bar Menu — Vodka, Tequila, Liqueur &amp; Rum">
-          <img 
-            src="assets/images/bar-4-vodka-rum.jpg?v=20261102a" 
-            alt="Saanj Bagh — Vodka, Tequila, Liqueur &amp; Rum Menu (Page 3)" 
-            class="menu-artwork-img bar-parchment-img"
-            id="bar3Artwork"
-            draggable="false"
-          />
-        </div>
-
-        <!-- Bar Page 2: Scotch Whisky, Tequila & Gin -->
-        <div class="book-layer bar-layer bar-2-layer" id="bar2Layer" aria-label="Bar Menu — Scotch Whisky, Tequila &amp; Gin">
-          <img 
-            src="assets/images/bar-3-scotch-tequila-gin.jpg?v=20261102a" 
-            alt="Saanj Bagh — Scotch Whisky, Tequila &amp; Gin Menu (Page 2)" 
-            class="menu-artwork-img bar-parchment-img"
-            id="bar2Artwork"
-            draggable="false"
-          />
-        </div>
-
-        <!-- Bar Page 1: Single Malt Whiskey & Scotch Whisky -->
-        <div class="book-layer bar-layer bar-1-layer" id="bar1Layer" aria-label="Bar Menu — Single Malt Whiskey &amp; Scotch Whisky">
-          <img 
-            src="assets/images/bar-2-whiskey.jpg?v=20261102a" 
-            alt="Saanj Bagh — Single Malt Whiskey &amp; Scotch Whisky Menu (Page 1)" 
-            class="menu-artwork-img bar-parchment-img"
-            id="bar1Artwork"
-            draggable="false"
-          />
-        </div>
-
-        <!-- Bar Page 0: Cover (Top layer for Bar Menu) -->
-        <div class="book-layer bar-layer bar-0-layer" id="bar0Layer" aria-label="Bar Menu Cover">
-          <img 
-            src="assets/images/bar-1-cover.jpg?v=20261102a" 
-            alt="Saanj Bagh — Botanical Bar &amp; Kitchen Bar Menu Cover" 
-            class="menu-artwork-img bar-parchment-img"
-            id="bar0Artwork"
-            draggable="false"
-          />
-          <div class="paper-edge-highlight" aria-hidden="true"></div>
-        </div>
-
-        <!-- ======================================================
-             COCKTAIL MENU LAYERS (3 Pages total: 0 to 2)
-             Stacked from back (Page 2) to front (Page 0)
-             ====================================================== -->
-        <!-- Cocktail Page 2: Rum & Wine Base Cocktails -->
-        <div class="book-layer cocktail-layer cocktail-2-layer" id="cocktail2Layer" aria-label="Cocktail Menu — Rum &amp; Wine Base Cocktails">
-          <img 
-            src="assets/images/cocktail-3-rum-wine.jpg?v=20261102a" 
-            alt="Saanj Bagh — Rum &amp; Wine Base Cocktails Menu (Page 2)" 
-            class="menu-artwork-img cocktail-artwork-img"
-            id="cocktail2Artwork"
-            draggable="false"
-          />
-        </div>
-
-        <!-- Cocktail Page 1: Gin & Tequila Base Cocktails -->
-        <div class="book-layer cocktail-layer cocktail-1-layer" id="cocktail1Layer" aria-label="Cocktail Menu — Gin &amp; Tequila Base Cocktails">
-          <img 
-            src="assets/images/cocktail-2-gin-tequila.jpg?v=20261102a" 
-            alt="Saanj Bagh — Gin &amp; Tequila Base Cocktails Menu (Page 1)" 
-            class="menu-artwork-img cocktail-artwork-img"
-            id="cocktail1Artwork"
-            draggable="false"
-          />
-        </div>
-
-        <!-- Cocktail Page 0: Vodka Base Cocktails & Classic LIIT -->
-        <div class="book-layer cocktail-layer cocktail-0-layer" id="cocktail0Layer" aria-label="Cocktail Menu — Vodka Base Cocktails &amp; LIIT">
-          <img 
-            src="assets/images/cocktail-1-vodka-liit.jpg?v=20261102a" 
-            alt="Saanj Bagh — Vodka Base Cocktails &amp; Classic LIIT Menu (Page 0)" 
-            class="menu-artwork-img cocktail-artwork-img"
-            id="cocktail0Artwork"
-            draggable="false"
-          />
-        </div>
-
-        <!-- ======================================================
-             BEVERAGES MENU LAYERS (4 Pages total: 0 to 3)
-             Stacked from back (Page 3) to front (Page 0)
-             ====================================================== -->
-        <!-- Beverages Page 3: Beverages -->
-        <div class="book-layer bev-layer bev-3-layer" id="bev3Layer" aria-label="Beverages — Refreshers &amp; Beverages">
-          <img 
-            src="assets/images/beverages-4-beverages.jpg?v=20261102a" 
-            alt="Saanj Bagh — Beverages Menu (Page 3)" 
-            class="menu-artwork-img bev-artwork-img"
-            id="bev3Artwork"
-            draggable="false"
-          />
-        </div>
-
-        <!-- Beverages Page 2: Shakes & Smoothie -->
-        <div class="book-layer bev-layer bev-2-layer" id="bev2Layer" aria-label="Beverages — Shakes &amp; Smoothie">
-          <img 
-            src="assets/images/beverages-3-shakes-smoothie.jpg?v=20261102a" 
-            alt="Saanj Bagh — Shakes &amp; Smoothie Menu (Page 2)" 
-            class="menu-artwork-img bev-artwork-img"
-            id="bev2Artwork"
-            draggable="false"
-          />
-        </div>
-
-        <!-- Beverages Page 1: Coffee Shop Menu -->
-        <div class="book-layer bev-layer bev-1-layer" id="bev1Layer" aria-label="Beverages — Coffee Shop Menu">
-          <img 
-            src="assets/images/beverages-2-coffee.jpg?v=20261102a" 
-            alt="Saanj Bagh — Coffee Shop Menu (Page 1)" 
-            class="menu-artwork-img bev-artwork-img"
-            id="bev1Artwork"
-            draggable="false"
-          />
-        </div>
-
-        <!-- Beverages Page 0: Mocktails -->
-        <div class="book-layer bev-layer bev-0-layer" id="bev0Layer" aria-label="Beverages — Mocktails Menu">
-          <img 
-            src="assets/images/beverages-1-mocktails.jpg?v=20261102a" 
-            alt="Saanj Bagh — Mocktails Menu (Page 0)" 
-            class="menu-artwork-img bev-artwork-img"
-            id="bev0Artwork"
-            draggable="false"
-          />
-        </div>
-        <canvas class="curl-canvas" id="curlCanvas" aria-hidden="true"></canvas>
-
-        <!-- Subtle Physical Spine Binding Edge -->
-        <div class="book-spine-binding" aria-hidden="true"></div>
-
-        <!-- ======================================================
-             MINIMAL ANTIQUE-GOLD ARROW NAVIGATION CONTROLS
-             Discreet arrows only, positioned at intended bottom location
-             Screen-reader accessible, no text labels, no pill containers
-             ====================================================== -->
-        <nav class="book-arrow-nav" aria-label="Page navigation">
-          <button class="nav-arrow-btn nav-arrow-prev" id="btnNavPrev" aria-label="Previous page" disabled>
-            <svg class="nav-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="19" y1="12" x2="5" y2="12"></line>
-              <polyline points="12 19 5 12 12 5"></polyline>
-            </svg>
-          </button>
-          <button class="nav-arrow-btn nav-arrow-next" id="btnNavNext" aria-label="Next page">
-            <svg class="nav-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </button>
-        </nav>
-
-      </div><!-- /.menu-book-container -->
-
-    </div><!-- /.menu-stage-wrapper -->
-
-    <!-- ======================================================
-         FLOATING "✦ EXPAND MENU" BUTTON
-         Visible in Bar Menu and Cocktail Menu modes
-         ====================================================== -->
-    <button class="floating-expand-btn" id="btnExpandMenu" type="button" aria-label="Expand menu to full screen reading mode">
-      <svg class="expand-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polyline points="15 3 21 3 21 9"></polyline>
-        <polyline points="9 21 3 21 3 15"></polyline>
-        <line x1="21" y1="3" x2="14" y2="10"></line>
-        <line x1="3" y1="21" x2="10" y2="14"></line>
-      </svg>
-      <span class="expand-btn-label">✦ EXPAND MENU</span>
-    </button>
-
-    <!-- ======================================================
-         DEDICATED QR LANDING & MENU SELECTION SCREEN
-         Activated via ?view=bar-cocktail or ?view=food-beverage
-         ====================================================== -->
-    <div class="qr-landing-overlay" id="qrLandingOverlay" role="dialog" aria-modal="true" aria-label="Menu Selection Screen" hidden>
-      <div class="qr-landing-backdrop" id="qrLandingBackdrop"></div>
-      <div class="qr-landing-modal">
-        <div class="qr-landing-header">
-          <img src="assets/images/saanj-bagh-logo.jpg" alt="Saanj Bagh Botanical Bar & Kitchen Logo" class="qr-landing-logo">
-          <div class="qr-landing-brand-subtitle">BOTANICAL BAR &amp; KITCHEN</div>
-          <h1 class="qr-landing-title" id="qrLandingTitle">MENU SELECTION</h1>
-          <p class="qr-landing-desc" id="qrLandingDesc">Please select a menu experience below to begin exploring:</p>
-        </div>
-
-        <div class="qr-landing-options" id="qrLandingOptions" role="group" aria-label="Menu choices">
-          <!-- Dynamically populated based on QR code context -->
-        </div>
-
-        <div class="qr-landing-footer">
-          <button type="button" class="qr-landing-browse-all" id="btnQrBrowseAll" aria-label="Dismiss selection and browse interactive book">
-            <span>Explore full interactive book ➔</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ======================================================
-         DEDICATED EXPANDED READING VIEWER
-         High-legibility reading mode: fit to width, natural
-         vertical scrolling, no image scaling or zooming.
-         ====================================================== -->
-    <div class="menu-reading-overlay" id="menuExpandedViewer" role="dialog" aria-modal="true" aria-label="Expanded Menu Viewer" hidden>
-      <!-- Top Luxury Header Bar -->
-      <header class="expanded-header">
-        <div class="expanded-brand">
-          <span class="expanded-brand-crest" aria-hidden="true">✦</span>
-          <span class="expanded-brand-name">SAANJ BAGH</span>
-          <span class="expanded-brand-divider" aria-hidden="true">·</span>
-          <span class="expanded-page-title" id="expandedPageTitle">WHISKY — SINGLE MALT &amp; SCOTCH</span>
-        </div>
-
-        <!-- Close / Back to Book Button -->
-        <div class="expanded-header-actions">
-          <button class="expanded-close-btn" id="btnCloseExpanded" aria-label="Close expanded view and return to book" type="button">
-            <svg class="close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-            <span class="close-text">BACK TO BOOK</span>
-          </button>
-        </div>
-      </header>
-
-      <!-- Main Viewport (Natural Vertical Scrolling, Zoom Disabled) -->
-      <div class="expanded-viewport" id="expandedViewport" tabindex="0">
-        <div class="expanded-canvas-wrap" id="expandedCanvasWrap">
-          <img
-            src=""
-            alt=""
-            class="expanded-menu-img"
-            id="expandedMenuImg"
-            draggable="false"
-          />
-        </div>
-      </div>
-
-      <!-- Bottom Page Navigation Bar -->
-      <footer class="expanded-footer-nav" role="toolbar" aria-label="Expanded page navigation">
-        <button class="expanded-nav-btn exp-btn-prev" id="btnExpPrev" aria-label="Previous menu page" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-          <span>PREV</span>
-        </button>
-
-        <div class="expanded-page-indicator" id="expandedPageIndicator" aria-live="polite">
-          <div class="exp-dots-wrap" id="expDotsWrap"></div>
-          <span class="exp-page-number" id="expPageNumber">PAGE 1 OF 3</span>
-        </div>
-
-        <button class="expanded-nav-btn exp-btn-next" id="btnExpNext" aria-label="Next menu page" type="button">
-          <span>NEXT</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </button>
       </footer>
+
+      <button
+        type="button"
+        id="scroll-top-btn"
+        class="scroll-top-btn"
+        aria-label="Scroll back to top"
+        hidden
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 15l-6-6-6 6" />
+        </svg>
+      </button>
     </div>
 
-  </main>
-
-  <!-- ============================================================
-       ACCESSIBILITY & PRINT CONTENT LAYER
-       Preserves full semantic text, dishes, descriptions and prices
-       for screen readers, indexing, and assistive technologies.
-       Order matches digital book: Food Menu, Bar Menu, Cocktail Menu, Beverages Menu
-       ============================================================ -->
-  <div class="sr-only-content" aria-label="Saanj Bagh Menu Details">
-    <header>
-      <h1>Saanj Bagh — Botanical Bar &amp; Kitchen</h1>
-      <p>Jodhpur, Rajasthan · Estd. 2026</p>
-    </header>
-
-    <!-- ==================== FOOD MENU ==================== -->
-    <section aria-label="Food Menu">
-      <h2>FOOD MENU — ESTD. 2026</h2>
-
-      <h3>Soup</h3>
-      <article><h4>Pappa al Pomodoro</h4><p>Classic Italian ripe tomato, basil, olive oil</p><span>Price: ₹170</span></article>
-      <article><h4>Mexican Chillie Bean Soup</h4><p>Nutritious spicy and delicious soup served with tortilla</p><span>Price: ₹160</span></article>
-      <article><h4>All Time Favourite Soup</h4><p>Manchow / Hot &amp; Sour / Lemon Coriander soup</p><span>Price: ₹170</span></article>
-      <article><h4>Tibetan Thukpa Soup</h4><p>Originally Tibetan street soup</p><span>Price: ₹180</span></article>
-
-      <h3>Garde Manger</h3>
-      <article><h4>Garden Green Salad</h4><p>Cucumber, tomato, carrot, onion, lemon &amp; chilli</p><span>Price: ₹150</span></article>
-      <article><h4>Onion Salad</h4><p>Sliced onion topped with lemon &amp; chilli</p><span>Price: ₹100</span></article>
-      <article><h4>Laccha Onion Salad</h4><p>Onion rings sprinkled with Indian spices</p><span>Price: ₹130</span></article>
-      <article><h4>Masala Papad</h4><p>Papadum loaded with veggies, finished with yellow sev</p><span>Price: ₹80</span></article>
-      <article><h4>Roasted Papad</h4><p>Oven-roasted homemade papadum</p><span>Price: ₹50</span></article>
-      <article><h4>French Fries</h4><p>Hot, crunchy potato fingers</p><span>Price: ₹260</span></article>
-      <article><h4>Peri Peri Fries</h4><p>Our homestyle dips and chips loaded with ground spices</p><span>Price: ₹310</span></article>
-      <article><h4>Thai Peanut Chatkara</h4><p>Fried peanuts, Thai spices and a papadum basket</p><span>Price: ₹240</span></article>
-      <article><h4>Khau Gali Khichiya</h4><p>Mumbai Khau Gali street cracker with desi chatkara</p><span>Price: ₹180</span></article>
-      <article><h4>Cheese Masala Khichiya</h4><p>Our desi cracker loaded with veggies</p><span>Price: ₹230</span></article>
-      <article><h4>Loaded Nachos</h4><p>Corn nachos, corn &amp; beans, cheesy sauce</p><span>Price: ₹390</span></article>
-      <article><h4>Chakna Trolly</h4><p>Combination of nachos, papad, peanuts, French fries, peri peri and chatpata chana</p><span>Price: ₹450</span></article>
-
-      <h3>Contie Chinese</h3>
-      <article><h4>Hummus Tzatziki Platter</h4><p>Hummus, tzatziki, crunchy veggie salad, pita &amp; lavash bread</p><span>Price: ₹470</span></article>
-      <article><h4>Tibetan Momo Hot Chilli Style</h4><p>All the way from Tibet veggie stuffed momos with ginger garlic stew</p><span>Price: ₹420</span></article>
-      <article><h4>Chillie Paneer</h4><p>Paneer coated with schezwan</p><span>Price: ₹430</span></article>
-      <article><h4>Corn Chillie Stir Fry</h4><p>Corn kernels dusted with flour tossed in wok</p><span>Price: ₹390</span></article>
-      <article><h4>Dragon / Honey Chillie / Chillie Potato</h4><p>Crispy potato tossed in your choice of flavour</p><span>Price: ₹340</span></article>
-      <article><h4>Hakka Noodle / Shezwan</h4><p>Vegetable noodles in Chinese / Schezwan style</p><span>Price: ₹370</span></article>
-      <article><h4>Galangal Cottage Cheese</h4><p>Paneer steak, galangal, chilli hot &amp; spicy</p><span>Price: ₹450</span></article>
-      <article><h4>Pad Thai Noodle</h4><p>Rice noodles in Thai style</p><span>Price: ₹410</span></article>
-      <article><h4>Burnt Garlic Noodle</h4><p>Noodles with soya burnt garlic</p><span>Price: ₹420</span></article>
-
-      <h3>Pasta</h3>
-      <article><h4>Penne / Spaghetti</h4><p>Arabiatta / Alfredo / Velvet / Pesto</p><span>Price: ₹470</span></article>
-      <article><h4>Pasta Aglio Olio</h4><p>Spaghetti tossed with veggies, olive oil &amp; garlic</p><span>Price: ₹460</span></article>
-      <article><h4>Pesto Spaghetti Butter Garlic</h4><p>Spaghetti pasta with pesto butter garlic</p><span>Price: ₹440</span></article>
-      <article><h4>Lemon Spaghetti</h4><p>Spaghetti with lemon beurre blanc</p><span>Price: ₹450</span></article>
-      <article><h4>Cream Carbonara Spaghetti</h4><p>Creamy spaghetti, parmesan, peppercorn</p><span>Price: ₹450</span></article>
-
-      <h3>Pizza</h3>
-      <article><h4>Fungi Pesto Neapolitan</h4><p>Neapolitan based pizza with pesto and mushroom</p><span>Price: ₹440</span></article>
-      <article><h4>Tandoori Paneer Tikka Pizza</h4><p>Our desi fusion pizza with kasoori methi &amp; paneer</p><span>Price: ₹450</span></article>
-      <article><h4>Four Kind Cheese Pizza</h4><p>Italian parmesan cheese, processed cheese &amp; mozzarella</p><span>Price: ₹480</span></article>
-      <article><h4>Roma Veggies Pizza</h4><p>Exotic veggies, tomato sauce, mozzarella cheese</p><span>Price: ₹460</span></article>
-      <article><h4>Turkies Garlic Bread</h4><p>Creamy cheese and garlic infused pizza</p><span>Price: ₹440</span></article>
-
-      <h3>Tandoor</h3>
-      <article><h4>Veg Seekh Kebab</h4><p>Vegetable mince rubbed with Indian whole spices, skewered &amp; cooked over charcoal</p><span>Price: ₹430</span></article>
-      <article><h4>Cheesy Corn Broccoli</h4><p>Broccoli and corn florets marinated in spiced yoghurt and cheese</p><span>Price: ₹470</span></article>
-      <article><h4>Beetroot Corn Tikki</h4><p>Minced patties of beetroot and corn, cooked on an Indian griddle</p><span>Price: ₹440</span></article>
-      <article><h4>Paneer Tikka Sunehari</h4><p>Cottage cheese marinated in yellow chilli yoghurt and aromatic spices</p><span>Price: ₹430</span></article>
-      <article><h4>Paneer Tikka Sufiyana</h4><p>Dices of cottage cheese cooked with creamy marination and spices</p><span>Price: ₹440</span></article>
-      <article><h4>Paneer Multani Tikka</h4><p>Paneer stuffed with mint relish, marinated in spiced yoghurt &amp; yellow chilli</p><span>Price: ₹440</span></article>
-      <article><h4>Dahi Ke Kebab</h4><p>Hung curd, chopped onion, coriander, rolled in bread crumbs and shallow fried</p><span>Price: ₹410</span></article>
-      <article><h4>Bhatti Paneer Tikka</h4><p>Cottage cheese marinated with crushed whole spices cooked in earthen oven</p><span>Price: ₹420</span></article>
-
-      <h3>Indian Specialities</h3>
-      <article><h4>Paneer Dhaniya Adarki</h4><p>Blend of cottage cheese in ginger and coriander gravy</p><span>Price: ₹420</span></article>
-      <article><h4>Paneer Lahori (Peshawari)</h4><p>Dices of cottage cheese cooked with creamy tomato gravy and Lahori whole spices</p><span>Price: ₹440</span></article>
-      <article><h4>Kade Masale Ka Bhuna Paneer</h4><p>Rich and spicy cottage cheese dish with an amazing bhuna masala</p><span>Price: ₹420</span></article>
-      <article><h4>Jodhpuri Paneer Tufani</h4><p>Our chef special desi twist, hot and spicy</p><span>Price: ₹420</span></article>
-      <article><h4>Bhutta Mirch Masala</h4><p>Punjabi style dish containing bhutta and vegetables rubbed with Indian spices</p><span>Price: ₹380</span></article>
-      <article><h4>Paneer Saagwala</h4><p>Well loved vegetarian side dish, rich in calcium from spinach &amp; cottage cheese</p><span>Price: ₹420</span></article>
-      <article><h4>Mix Vegetable</h4><p>Combination of vegetables cooked in an aromatic onion tomato masala</p><span>Price: ₹390</span></article>
-      <article><h4>Panjabi Chana Masala</h4><p>Unique blend of spices with dry mango powder making perfect Punjabi cuisine</p><span>Price: ₹380</span></article>
-      <article><h4>Kaju Rajwadi</h4><p>Royal cashew nut rich curry with authentic spices</p><span>Price: ₹480</span></article>
-      <article><h4>Malai Kofta Curry</h4><p>Round cottage cheese and khoya dumplings served with velvet silky gravy</p><span>Price: ₹470</span></article>
-      <article><h4>Soya Rara</h4><p>Soya chunks and soya beans blended together with Indian spices and herbs</p><span>Price: ₹480</span></article>
-      <article><h4>Pahadi Mushroom Angara</h4><p>Chef special home ground whole Kashmiri spices blended with mushroom</p><span>Price: ₹480</span></article>
-
-      <h3>Rice Prepration</h3>
-      <article><h4>Steam Rice</h4><p>Plain steamed cooked rice</p><span>Price: ₹160</span></article>
-      <article><h4>Jeera Rice</h4><p>Rice tempered with ghee and cumin</p><span>Price: ₹180</span></article>
-      <article><h4>Peas Pulao</h4><p>Rice tempered with ghee and green peas</p><span>Price: ₹220</span></article>
-      <article><h4>Lakhnavi Biryani</h4><p>Chef special saffron and whole-spiced flavoured biryani</p><span>Price: ₹370</span></article>
-      <article><h4>Char Minar Biryani</h4><p>Brown onion, cashew, ghee, veggies reminiscent of the Mughal era</p><span>Price: ₹390</span></article>
-
-      <h3>Breads</h3>
-      <article><h4>Tandoori Roti</h4><p>Plain ₹45 / Butter ₹55</p></article>
-      <article><h4>Naan</h4><p>Plain ₹60 / Butter ₹70</p></article>
-      <article><h4>Garlic Naan</h4><p>₹110</p></article>
-      <article><h4>Laccha Paratha</h4><p>Plain ₹80 / Butter ₹90</p></article>
-      <article><h4>Kulcha Mirch Masala</h4><p>₹140 / ₹150</p></article>
-      <article><h4>Kulcha (Aloo / Paneer)</h4><p>₹160 / ₹180</p></article>
-      <article><h4>Cheese Garlic Naan</h4><p>₹140 / ₹150</p></article>
-      <article><h4>Paratha (Aloo / Paneer)</h4><p>₹160 / ₹180</p></article>
-
-      <h3>Curd</h3>
-      <article><h4>Plain Curd</h4><p>Fresh wholesome curd</p><span>Price: ₹80</span></article>
-      <article><h4>Mix Veg Raita</h4><p>Chilled seasoned curd with fresh diced vegetables</p><span>Price: ₹130</span></article>
-
-      <h3>Dal Prepration</h3>
-      <article><h4>Dal Fry</h4><p>Traditionally yellow lentil infused with chef special masala</p><span>Price: ₹220</span></article>
-      <article><h4>Dal Tadka</h4><p>Yellow lentil tempering with curry leaves, red chillies and ghee</p><span>Price: ₹260</span></article>
-      <article><h4>Pahadi Dal</h4><p>Chef special mix of red gram and yellow lentils cooked in Pahadi style</p><span>Price: ₹280</span></article>
-      <article><h4>Dal Makhani</h4><p>Black urad cooked overnight, finished with butter and cream</p><span>Price: ₹320</span></article>
-
-      <h3>Dessert</h3>
-      <article><h4>Brownie with Ice Cream</h4><p>Warm rich brownie served with vanilla ice cream</p><span>Price: ₹220</span></article>
-      <article><h4>Tiramisu</h4><p>Italian dessert ladyfinger, mascarpone cheese, finished with cocoa powder</p><span>Price: ₹250</span></article>
-    </section>
-
-    <!-- ==================== BAR MENU ==================== -->
-    <section aria-label="Bar Menu">
-      <h2>BAR MENU — ESTD. 2026</h2>
-
-      <h3>Single Malt Whiskey</h3>
-      <article><h4>Rampur</h4><span>Price: ₹1,999</span></article>
-      <article><h4>Talisker</h4><span>Price: ₹799</span></article>
-      <article><h4>The Glenlivet 18 y.o</h4><span>Price: ₹1,999</span></article>
-      <article><h4>The Glenlivet 15 Yrs</h4><span>Price: ₹1,299</span></article>
-      <article><h4>The Glenlivet 12 Yrs</h4><span>Price: ₹799</span></article>
-      <article><h4>Glenfiddich 12 Yrs</h4><span>Price: ₹799</span></article>
-      <article><h4>Glenfiddich 15 Yrs</h4><span>Price: ₹1,299</span></article>
-      <article><h4>The Singleton 12 Yrs</h4><span>Price: ₹799</span></article>
-      <article><h4>The Singleton 15 Yrs</h4><span>Price: ₹1,299</span></article>
-      <article><h4>Indri Single Malt</h4><span>Price: ₹599</span></article>
-      <article><h4>Laphroaig 10 Yrs</h4><span>Price: ₹599</span></article>
-      <article><h4>Monkey Shoulder</h4><span>Price: ₹799</span></article>
-
-      <h3>Scotch Whisky</h3>
-      <article><h4>Chivas Regal 18 Yrs</h4><span>Price: ₹1,299</span></article>
-      <article><h4>Chivas Regal 15 Yrs</h4><span>Price: ₹849</span></article>
-      <article><h4>Chivas Regal 12 Yrs</h4><span>Price: ₹499</span></article>
-      <article><h4>J.W. Gold Label</h4><span>Price: ₹849</span></article>
-      <article><h4>J.W. Double Black Label</h4><span>Price: ₹549</span></article>
-      <article><h4>J.W. Black Label</h4><span>Price: ₹499</span></article>
-      <article><h4>J.W. Red Label</h4><span>Price: ₹299</span></article>
-      <article><h4>Teacher's Golden Thistle 12 Yrs</h4><span>Price: ₹499</span></article>
-      <article><h4>Teacher's Highland Cream</h4><span>Price: ₹299</span></article>
-      <article><h4>Teacher's 50</h4><span>Price: ₹349</span></article>
-      <article><h4>Black Dog Triple Gold</h4><span>Price: ₹349</span></article>
-      <article><h4>Black Dog Reserve</h4><span>Price: ₹299</span></article>
-      <article><h4>100 Pipers 12 Yrs</h4><span>Price: ₹349</span></article>
-      <article><h4>100 Pipers</h4><span>Price: ₹299</span></article>
-      <article><h4>Ballantine's Finest</h4><span>Price: ₹299</span></article>
-      <article><h4>Black &amp; White</h4><span>Price: ₹299</span></article>
-      <article><h4>J&amp;B Rare</h4><span>Price: ₹299</span></article>
-      <article><h4>Jameson Irish</h4><span>Price: ₹349</span></article>
-      <article><h4>Jim Beam</h4><span>Price: ₹299</span></article>
-      <article><h4>Jack Daniel's</h4><span>Price: ₹299</span></article>
-      <article><h4>Blenders Pride Reserve</h4><span>Price: ₹249</span></article>
-
-      <h3>Tequila</h3>
-      <article><h4>Camino Real Blanco</h4><span>Price: ₹399</span></article>
-      <article><h4>Camino Real Gold</h4><span>Price: ₹399</span></article>
-      <article><h4>Patron Silver</h4><span>Price: ₹899</span></article>
-      <article><h4>Patron Reposado</h4><span>Price: ₹899</span></article>
-
-      <h3>Gin</h3>
-      <article><h4>Jodhpur</h4><span>Price: ₹849</span></article>
-      <article><h4>Hapusa</h4><span>Price: ₹599</span></article>
-      <article><h4>Beefeater</h4><span>Price: ₹299</span></article>
-      <article><h4>Bombay Sapphire</h4><span>Price: ₹349</span></article>
-      <article><h4>Tanqueray</h4><span>Price: ₹349</span></article>
-
-      <h3>Vodka</h3>
-      <article><h4>Grey Goose</h4><span>Price: ₹599</span></article>
-      <article><h4>Absolut</h4><span>Price: ₹299</span></article>
-      <article><h4>Ketel One</h4><span>Price: ₹299</span></article>
-      <article><h4>Smirnoff</h4><span>Price: ₹249</span></article>
-      <article><h4>Morpheus X.O.</h4><span>Price: ₹249</span></article>
-
-      <h3>Liqueur</h3>
-      <article><h4>Jägermeister</h4><span>Price: ₹549</span></article>
-      <article><h4>Kahlua</h4><span>Price: ₹349</span></article>
-      <article><h4>Absinthe</h4><span>Price: ₹499</span></article>
-      <article><h4>Baileys</h4><span>Price: ₹399</span></article>
-      <article><h4>Campari</h4><span>Price: ₹349</span></article>
-      <article><h4>Cointreau</h4><span>Price: ₹349</span></article>
-
-      <h3>Rum</h3>
-      <article><h4>Bacardi White</h4><span>Price: ₹249</span></article>
-      <article><h4>Old Monk</h4><span>Price: ₹249</span></article>
-
-      <h3>Wine</h3>
-      <article><h4>Sula Sauvignon Blanc (White)</h4><span>Price: ₹599</span></article>
-      <article><h4>Sula Zinfandel (Rosé)</h4><span>Price: ₹299</span></article>
-      <article><h4>Sula Shiraz Cabernet (Red)</h4><span>Price: ₹299</span></article>
-      <article><h4>Jacob's Creek Chardonnay (White)</h4><span>Price: ₹249</span></article>
-      <article><h4>Jacob's Creek Shiraz (Red)</h4><span>Price: ₹249</span></article>
-
-      <h3>Beer</h3>
-      <article><h4>Hoegaarden 330 ml</h4><span>Price: ₹699</span></article>
-      <article><h4>Corona 330ML</h4><span>Price: ₹599</span></article>
-      <article><h4>Heineken 330 ML</h4><span>Price: ₹549</span></article>
-      <article><h4>Budweiser 330Ml</h4><span>Price: ₹499</span></article>
-      <article><h4>Kingfisher Ultra 330ML</h4><span>Price: ₹499</span></article>
-      <article><h4>Budweiser Magnum 500Ml</h4><span>Price: ₹599</span></article>
-      <article><h4>Carlsberg Elephant 500Ml</h4><span>Price: ₹599</span></article>
-      <article><h4>Kingfisher Ultra Max 500Ml</h4><span>Price: ₹599</span></article>
-
-      <h3>Breezer</h3>
-      <article><h4>Orange</h4><span>Price: ₹349</span></article>
-      <article><h4>Cranberry</h4><span>Price: ₹349</span></article>
-      <article><h4>Jamaican Passion</h4><span>Price: ₹349</span></article>
-      <article><h4>Blueberry</h4><span>Price: ₹349</span></article>
-    </section>
-
-    <!-- ==================== COCKTAIL MENU ==================== -->
-    <section aria-label="Cocktail Menu">
-      <h2>COCKTAIL MENU</h2>
-
-      <h3>Vodka Base Cocktails</h3>
-      <article><h4>Ruby Rush</h4><p>Vodka, mango puree, lime juice, chili-ginger syrup, ginger ale</p><span>Price: ₹600</span></article>
-      <article><h4>Berry Blush</h4><p>Vodka, white peach puree, cointreau, fresh lime juice, cranberry mist</p><span>Price: ₹625</span></article>
-      <article><h4>Black Russian</h4><p>Vodka, coffee liqueur</p><span>Price: ₹600</span></article>
-      <article><h4>Sex on the Beach</h4><p>Vodka, peach schnapps, orange juice, cranberry juice</p><span>Price: ₹625</span></article>
-      <article><h4>White Russian</h4><p>Vodka, coffee liqueur, heavy cream</p><span>Price: ₹650</span></article>
-      <article><h4>Moscow Mule</h4><p>Vodka, fresh lime juice, ginger beer</p><span>Price: ₹625</span></article>
-      <article><h4>Espresso Martini</h4><p>Vodka, coffee liqueur, fresh espresso, simple syrup</p><span>Price: ₹675</span></article>
-      <article><h4>White Peach Cosmo</h4><p>Vodka, lemongrass-infused syrup, fresh lemon juice, ginger ale</p><span>Price: ₹650</span></article>
-      <article><h4>Lemongrass Fizz</h4><p>Vodka, green apple liqueur, calvados, cinnamon syrup, fresh lemon juice</p><span>Price: ₹600</span></article>
-      <article><h4>Cosmopolitan</h4><p>Citrus vodka, cointreau, lime juice, cranberry juice</p><span>Price: ₹625</span></article>
-
-      <h3>Classic Long Island Iced Tea</h3>
-      <article><h4>Saanjh Bagh Sunset Tea</h4><p>Vodka, light rum, gin, tequila, aperol</p><span>Price: ₹799</span></article>
-      <article><h4>Tennessee Iced Tea</h4><p>Vodka, rum, gin, tequila, triple sec, +15ml Jack Daniel's</p><span>Price: ₹999</span></article>
-      <article><h4>Hawaiian Iced Tea</h4><p>Vodka, rum, gin, tequila, triple sec</p><span>Price: ₹999</span></article>
-
-      <h3>Gin Base Cocktails</h3>
-      <article><h4>Tom Collins</h4><p>Old Tom gin, lemon juice, simple syrup, club soda</p><span>Price: ₹750</span></article>
-      <article><h4>Classic Dry Martini</h4><p>Gin, dry vermouth, olive</p><span>Price: ₹725</span></article>
-      <article><h4>Negroni</h4><p>London dry gin, campari, sweet red vermouth</p><span>Price: ₹775</span></article>
-      <article><h4>Negroni Sbagliato</h4><p>Gin, fresh blackberries, lemon juice, simple syrup, fresh basil</p><span>Price: ₹700</span></article>
-      <article><h4>Gibson</h4><p>London dry gin, dry vermouth, cocktail onion</p><span>Price: ₹625</span></article>
-      <article><h4>Gin Fizz</h4><p>Gin, fresh lemon juice, simple syrup, club soda</p><span>Price: ₹600</span></article>
-      <article><h4>Southside</h4><p>Gin, lime juice, simple syrup, fresh mint</p><span>Price: ₹650</span></article>
-      <article><h4>Bramble</h4><p>Dry gin, lemon juice, simple syrup, crème de mûre</p><span>Price: ₹650</span></article>
-      <article><h4>French 75</h4><p>Gin, lemon juice, simple syrup, sparkling wine</p><span>Price: ₹700</span></article>
-      <article><h4>Clover Club</h4><p>Gin, raspberry syrup, fresh lemon juice, egg white</p><span>Price: ₹625</span></article>
-      <article><h4>Aviation</h4><p>Gin, maraschino liqueur, crème de violette, lemon juice</p><span>Price: ₹700</span></article>
-      <article><h4>White Lady</h4><p>Gin, triple sec, fresh lemon juice</p><span>Price: ₹600</span></article>
-      <article><h4>Gimlet</h4><p>Gin, lime cordial / fresh lime juice, simple syrup</p><span>Price: ₹600</span></article>
-      <article><h4>Singapore Sling</h4><p>Gin, cherry liqueur, benedictine, triple sec, pineapple juice, lime juice</p><span>Price: ₹625</span></article>
-      <article><h4>Vesper Martini</h4><p>Gin, vodka, lillet blanc</p><span>Price: ₹650</span></article>
-
-      <h3>Tequila Base Cocktails</h3>
-      <article><h4>Classic Margarita</h4><p>Blanco tequila, triple sec, fresh lime juice</p><span>Price: ₹650</span></article>
-      <article><h4>Tommy's Margarita</h4><p>Tequila, fresh lime juice, agave nectar</p><span>Price: ₹650</span></article>
-      <article><h4>Paloma</h4><p>Tequila, grapefruit soda, fresh lime juice</p><span>Price: ₹625</span></article>
-      <article><h4>Tequila Sunrise</h4><p>Tequila, orange juice, grenadine syrup</p><span>Price: ₹625</span></article>
-      <article><h4>Spicy Jalapeño Margarita</h4><p>Jalapeño-infused tequila, triple sec, lime juice, agave</p><span>Price: ₹675</span></article>
-      <article><h4>El Diablo</h4><p>Reposado tequila, crème de cassis, lime juice, ginger beer</p><span>Price: ₹650</span></article>
-      <article><h4>Mexican Mule</h4><p>Tequila, fresh lime juice, ginger beer</p><span>Price: ₹625</span></article>
-
-      <h3>Rum Base Cocktails</h3>
-      <article><h4>Bourbon Penicillin</h4><p>Bourbon, fresh green apple chunks, cinnamon syrup, lemon juice, mint</p><span>Price: ₹750</span></article>
-      <article><h4>Apple Cinnamon Smash</h4><p>Rye whisky, sweet vermouth, angostura bitters, spiced cherry reduction</p><span>Price: ₹725</span></article>
-      <article><h4>Rye &amp; Spice Manhattan</h4><p>Scotch whisky, honey syrup, fresh lemon juice, sparkling soda</p><span>Price: ₹675</span></article>
-      <article><h4>Highland Honey Highball</h4><p>Dark rum, white rum, orange curaçao, orgeat syrup, fresh lime juice</p><span>Price: ₹725</span></article>
-      <article><h4>Guava Chili Daiquiri</h4><p>Aged rum, fresh mint, lime juice, simple syrup, angostura, sparkling wine</p><span>Price: ₹650</span></article>
-      <article><h4>Piña Colada</h4><p>White rum, cream of coconut, pineapple juice, lime juice</p><span>Price: ₹625</span></article>
-      <article><h4>Dark 'n' Stormy</h4><p>Dark rum, ginger ale, fresh lime juice</p><span>Price: ₹650</span></article>
-      <article><h4>Mai Tai</h4><p>Amber rum, orange curaçao, orgeat syrup, lime juice, dark rum float</p><span>Price: ₹625</span></article>
-      <article><h4>Painkiller</h4><p>Pusser's rum, cream of coconut, pineapple juice, orange juice</p><span>Price: ₹700</span></article>
-      <article><h4>Mojito</h4><p>White rum, lime juice, mint, sugar, soda</p><span>Price: ₹700</span></article>
-      <article><h4>Daiquiri</h4><p>White rum, fresh lime juice, simple syrup</p><span>Price: ₹625</span></article>
-
-      <h3>Wine Base Cocktails</h3>
-      <article><h4>Classic Red Sangria</h4><span>Price: ₹625</span></article>
-      <article><h4>White Peach Spritzer</h4><span>Price: ₹600</span></article>
-      <article><h4>Rosé Botanical Punch</h4><span>Price: ₹650</span></article>
-      <article><h4>Sparkling Mimosa Royale</h4><span>Price: ₹650</span></article>
-    </section>
-
-    <!-- ==================== BEVERAGES MENU ==================== -->
-    <section aria-label="Beverages Menu">
-      <h2>BEVERAGES MENU</h2>
-
-      <h3>Mocktails</h3>
-      <article><h4>To Love</h4><p>A tropical blend of pineapple, coconut and fresh basil with a bright lime finish</p><span>Price: ₹349</span></article>
-      <article><h4>Sunflower</h4><p>A refreshing cucumber and coriander cooler lifted with orange and lime</p><span>Price: ₹349</span></article>
-      <article><h4>Aam Tangu</h4><p>Juicy mango with mint and a lively Indian spice kick</p><span>Price: ₹349</span></article>
-      <article><h4>Virgin Mojito</h4><p>Fresh mint, zesty lime and a touch of sweetness topped with sparkling soda</p><span>Price: ₹349</span></article>
-      <article><h4>Paan Virgin Mojito</h4><p>A refreshing mint-lime mojito with aromatic paan notes and a sparkling finish</p><span>Price: ₹349</span></article>
-      <article><h4>Kaffir Ginger Lemonade</h4><p>Fragrant kaffir lime and fresh ginger balanced with tangy lemon and soda</p><span>Price: ₹349</span></article>
-      <article><h4>Non-Alcoholic Masala Breezer</h4><p>Your choice of fruity flavour with a lively blend of Indian spices</p><span>Price: ₹349</span></article>
-      <article><h4>Spirit Bomb</h4><p>Blue citrus, coconut cream and lime with a bright, fizzy finish</p><span>Price: ₹349</span></article>
-      <article><h4>Cucumber Ginger Mocktail</h4><p>Cool cucumber and warming fresh ginger finished with a sparkle of soda</p><span>Price: ₹349</span></article>
-      <article><h4>Coconut Crème Mocktini</h4><p>Velvety coconut cream, pineapple and honey with a hint of vanilla</p><span>Price: ₹349</span></article>
-      <article><h4>Sunset</h4><p>A vibrant, fruit-forward cooler inspired by the colours of a sunset</p><span>Price: ₹349</span></article>
-      <article><h4>Watermelon Basil Smash</h4><p>Fresh watermelon and aromatic basil with a crisp, citrusy finish</p><span>Price: ₹349</span></article>
-      <article><h4>Blueberry Lavender Fizz</h4><p>Sweet-tart blueberry with delicate floral lavender and sparkling fizz</p><span>Price: ₹349</span></article>
-      <article><h4>Virgin Piña Colada</h4><p>A tropical, creamy blend of pineapple and coconut, served chilled</p><span>Price: ₹349</span></article>
-
-      <h3>Coffee Shop Menu</h3>
-      <article><h4>Classic Espresso</h4><span>Price: ₹100</span></article>
-      <article><h4>Americano</h4><span>Price: ₹110</span></article>
-      <article><h4>Cortado</h4><span>Price: ₹140</span></article>
-      <article><h4>Flat White</h4><span>Price: ₹180</span></article>
-      <article><h4>Cappuccino</h4><span>Price: ₹160</span></article>
-      <article><h4>Café Latte</h4><span>Price: ₹170</span></article>
-      <article><h4>Vanilla Bean Latte</h4><span>Price: ₹220</span></article>
-      <article><h4>Dark Chocolate Mocha</h4><span>Price: ₹240</span></article>
-      <article><h4>Iced Americano</h4><span>Price: ₹120</span></article>
-      <article><h4>Classic Cold Brew</h4><span>Price: ₹120</span></article>
-      <article><h4>Nitro Cold Brew</h4><span>Price: ₹180</span></article>
-      <article><h4>Iced Caramel Macchiato</h4><span>Price: ₹240</span></article>
-      <article><h4>Iced Hazelnut Latte</h4><span>Price: ₹220</span></article>
-      <article><h4>Vietnamese Iced Coffee</h4><span>Price: ₹200</span></article>
-      <article><h4>Affogato</h4><span>Price: ₹280</span></article>
-
-      <h3>Shakes</h3>
-      <article><h4>Vanilla Bean Shake</h4><span>Price: ₹240</span></article>
-      <article><h4>Double Chocolate Fudge Shake</h4><span>Price: ₹300</span></article>
-      <article><h4>Fresh Strawberry Shake</h4><span>Price: ₹320</span></article>
-      <article><h4>Oreo Cookies &amp; Cream Shake</h4><span>Price: ₹280</span></article>
-      <article><h4>Mango Shake</h4><span>Price: ₹320</span></article>
-      <article><h4>Saanjh Bagh Signature Royal Shake</h4><span>Price: ₹480</span></article>
-      <article><h4>Salted Caramel Pretzel Shake</h4><span>Price: ₹380</span></article>
-      <article><h4>Nutella Hazelnut Shake</h4><span>Price: ₹420</span></article>
-      <article><h4>Lotus Biscoff Shake</h4><span>Price: ₹440</span></article>
-      <article><h4>Brownie Batter Shake</h4><span>Price: ₹400</span></article>
-
-      <h3>Smoothie</h3>
-      <article><h4>Mixed Berry Blast</h4><span>Price: ₹360</span></article>
-      <article><h4>Tropical Mango &amp; Passionfruit</h4><span>Price: ₹380</span></article>
-      <article><h4>Green Detox</h4><span>Price: ₹340</span></article>
-      <article><h4>Banana Oat &amp; Honey</h4><span>Price: ₹300</span></article>
-      <article><h4>Piña Colada Smoothie</h4><span>Price: ₹340</span></article>
-
-      <h3>Beverages</h3>
-      <article><h4>Mineral Water</h4><span>Price: ₹149</span></article>
-      <article><h4>Coke</h4><span>Price: ₹149</span></article>
-      <article><h4>Diet Coke</h4><span>Price: ₹199</span></article>
-      <article><h4>Thumbs Up</h4><span>Price: ₹149</span></article>
-      <article><h4>Tonic Water</h4><span>Price: ₹149</span></article>
-      <article><h4>Ginger Ale</h4><span>Price: ₹299</span></article>
-      <article><h4>Red Bull</h4><span>Price: ₹149</span></article>
-      <article><h4>Canned Juice</h4><span>Price: ₹149</span></article>
-      <article><h4>Fresh Lime Soda / Water</h4><span>Price: ₹149</span></article>
-    </section>
-  </div>
-
-
-  <script src="app.js?v=20261102a"></script>
-</body>
+    <script type="module" src="./app.js?v=20261211a"></script>
+  </body>
 </html>
-
