@@ -1281,10 +1281,10 @@ export const MENU_DATA = {
       page: 5,
       items: [
         { id: 'bar-wine-1', name: 'Sula Sauvignon Blanc', variant: 'White', price: 599, tags: [] },
-        { id: 'bar-wine-2', name: 'Sula Zinfandel', variant: 'Rosé', price: 299, tags: [] },
-        { id: 'bar-wine-3', name: 'Sula Shiraz Cabernet', variant: 'Red', price: 299, tags: [] },
-        { id: 'bar-wine-4', name: "Jacob's Creek Chardonnay", variant: 'White', price: 249, tags: [] },
-        { id: 'bar-wine-5', name: "Jacob's Creek Shiraz", variant: 'Red', price: 249, tags: [] },
+        { id: 'bar-wine-2', name: 'Sula Zinfandel', variant: 'Rosé', price: 599, tags: [] },
+        { id: 'bar-wine-3', name: 'Sula Shiraz Cabernet', variant: 'Red', price: 599, tags: [] },
+        { id: 'bar-wine-4', name: "Jacob's Creek Chardonnay", variant: 'White', price: 699, tags: [] },
+        { id: 'bar-wine-5', name: "Jacob's Creek Shiraz", variant: 'Red', price: 749, tags: [] },
       ],
     },
     {
@@ -1402,14 +1402,14 @@ export const MENU_DATA = {
           id: 'ck-liit-1',
           name: 'Classic Long Island Iced Tea',
           description: 'Traditional five-spirit house blend finished with citrus and cola.',
-          price: 799,
+          price: 999,
           tags: [],
         },
         {
           id: 'ck-liit-2',
           name: 'Saanjh Bagh Sunset Tea',
           description: 'Vodka, Light Rum, Gin, Tequila, Aperol.',
-          price: 999,
+          price: 1199,
           tags: ["Chef's Special"],
         },
         {

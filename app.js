@@ -3,7 +3,7 @@ import {
   PRIMARY_CATEGORIES,
   MENU_DATA,
   getCategoryItemCount,
-} from './menuData.js?v=20261211c';
+} from './menuData.js?v=20261223a';
 
 const SEARCH_PLACEHOLDERS = {
   Food: 'Search dishes, paneer, pasta...',
